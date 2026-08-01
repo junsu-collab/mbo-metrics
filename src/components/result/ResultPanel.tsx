@@ -65,12 +65,10 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-y-2">
         <strong className="text-sm font-bold text-ink-2">등록된 업무 리스트</strong>
         <div className="flex gap-2">
-          {categories.length > 0 && (
-            <button className="m-btn m-btn-sm px-2 whitespace-nowrap" onClick={toggleAll}>
-              {someOpen ? <Minimize2 className="h-3.5 w-3.5" strokeWidth={2.25} /> : <Maximize2 className="h-3.5 w-3.5" strokeWidth={2.25} />}
-              {someOpen ? "모두 접기" : "모두 펼치기"}
-            </button>
-          )}
+          <button className="m-btn m-btn-sm px-2 whitespace-nowrap" disabled={categories.length === 0} onClick={toggleAll}>
+            {someOpen ? <Minimize2 className="h-3.5 w-3.5" strokeWidth={2.25} /> : <Maximize2 className="h-3.5 w-3.5" strokeWidth={2.25} />}
+            {someOpen ? "모두 접기" : "모두 펼치기"}
+          </button>
           <button
             className={"m-btn m-btn-sm px-2 whitespace-nowrap " + (showFormulas ? "border-primary bg-primary-soft text-primary" : "")}
             title={showFormulas ? "계산 수식 숨기기" : "계산 수식 보기"}

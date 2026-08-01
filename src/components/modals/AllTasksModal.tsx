@@ -106,7 +106,7 @@ export default function AllTasksModal({ onClose }: { onClose: () => void }) {
           <span className="m-modal-icon">
             <List className="h-[18px] w-[18px]" strokeWidth={2.25} />
           </span>
-          <h2 className="flex-1 text-base font-bold">
+          <h2 className="flex-1 text-base font-bold text-ink">
             모든 업무 <span className="text-[13px] font-normal text-muted">({filtered.length}개)</span>
           </h2>
           <button className="m-x" aria-label="닫기" onClick={onClose}>

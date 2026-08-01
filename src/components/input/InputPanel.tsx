@@ -212,12 +212,12 @@ export default function InputPanel() {
           업무 등록
         </button>
         <div className="flex items-stretch gap-2">
-          <div className="flex shrink-0 overflow-hidden rounded-lg border border-line bg-surface" role="group" aria-label="JSON 적용 범위">
+          <div className="flex shrink-0 gap-0.5 rounded-lg bg-canvas p-1" role="group" aria-label="JSON 적용 범위">
             <button
               type="button"
               className={
-                "whitespace-nowrap px-2.5 text-xs font-semibold transition " +
-                (jsonScope === "member" ? "bg-primary text-white" : "text-muted hover:text-primary")
+                "whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-semibold transition " +
+                (jsonScope === "member" ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink-2")
               }
               onClick={() => setJsonScope("member")}
             >
@@ -226,8 +226,8 @@ export default function InputPanel() {
             <button
               type="button"
               className={
-                "whitespace-nowrap border-l border-line px-2.5 text-xs font-semibold transition " +
-                (jsonScope === "all" ? "bg-primary text-white" : "text-muted hover:text-primary")
+                "whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-semibold transition " +
+                (jsonScope === "all" ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink-2")
               }
               onClick={() => setJsonScope("all")}
             >

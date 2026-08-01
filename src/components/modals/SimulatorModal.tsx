@@ -214,7 +214,7 @@ export default function SimulatorModal({ onClose }: { onClose: () => void }) {
           <span className="m-modal-icon">
             <BarChart3 className="h-[18px] w-[18px]" strokeWidth={2.25} />
           </span>
-          <h2 className="flex-1 text-base font-bold">팀 순위 시뮬레이터</h2>
+          <h2 className="flex-1 text-base font-bold text-ink">팀 순위 시뮬레이터</h2>
           <button className="m-x" aria-label="닫기" onClick={onClose}>
             <X className="h-4 w-4" strokeWidth={2.25} />
           </button>
