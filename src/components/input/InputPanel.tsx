@@ -125,7 +125,7 @@ export default function InputPanel() {
   };
 
   return (
-    <section className="border-b border-line bg-surface px-6 py-6 lg:border-b-0 lg:border-r">
+    <section className="border-b border-line bg-surface px-6 py-6 text-ink lg:border-b-0 lg:border-r">
       <div className="mb-[18px]">
         <h2 className="m-panel-title">업무 입력</h2>
         <p className="m-panel-desc">평가할 업무와 난이도·기여도 계수를 등록하세요</p>

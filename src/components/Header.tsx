@@ -46,7 +46,7 @@ export default function Header({ onOpenSettings, onOpenSim }: Props) {
   };
 
   return (
-    <header className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-line bg-surface px-6 py-3">
+    <header className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-line bg-surface px-6 py-3 text-ink">
       <span className="m-mark">MBO</span>
       <h1 className="m-0 text-base font-bold tracking-tight text-ink">
         <a

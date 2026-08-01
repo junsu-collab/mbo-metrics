@@ -267,7 +267,7 @@
     @apply fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm;
   }
   .m-modal {
-    @apply flex max-h-[90vh] w-full max-w-[620px] flex-col overflow-hidden rounded-2xl bg-surface shadow-2xl;
+    @apply flex max-h-[90vh] w-full max-w-[620px] flex-col overflow-hidden rounded-2xl bg-surface text-ink shadow-2xl;
   }
   .m-modal-header {
     @apply flex flex-shrink-0 items-center gap-3 border-b border-line px-6 py-4;

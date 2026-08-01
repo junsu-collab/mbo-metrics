@@ -281,7 +281,7 @@ export default function SimulatorModal({ onClose }: { onClose: () => void }) {
                 {gut.map((name, i) => (
                   <div className="grid grid-cols-[32px_1fr_auto_auto] items-center gap-3 border-b border-line px-3.5 py-2.5 last:border-b-0" key={name}>
                     <span className="text-center font-mono text-muted">{i + 1}</span>
-                    <b className="font-semibold">{name}</b>
+                    <b className="font-semibold text-ink">{name}</b>
                     <button
                       className="m-focus flex h-6 w-6 items-center justify-center rounded-lg border border-line bg-surface text-ink-2 transition hover:border-primary hover:text-primary disabled:cursor-default disabled:opacity-30"
                       disabled={i === 0}
@@ -320,7 +320,7 @@ export default function SimulatorModal({ onClose }: { onClose: () => void }) {
                     >
                       <div className="text-center font-mono text-xl font-bold text-primary">{cr}</div>
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">
                           {m.name}
                           <span className="rounded-md bg-canvas-2 px-2 py-0.5 font-mono text-xs font-semibold text-muted">체감 {gr}위</span>
                           {d > 0 ? (

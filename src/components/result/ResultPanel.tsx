@@ -45,7 +45,7 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
   };
 
   return (
-    <section className="bg-canvas px-6 py-6">
+    <section className="bg-canvas px-6 py-6 text-ink">
       <div className="mb-[18px]">
         <h2 className="m-panel-title">평가 집계</h2>
         <p className="m-panel-desc">항목별 환산 점수와 종합 점수를 확인하세요</p>
