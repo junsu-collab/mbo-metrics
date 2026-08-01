@@ -65,7 +65,7 @@ export default function SettingsModal({ onClose }: { onClose: () => void }) {
       <div className="mb-2 grid grid-cols-[100px_1fr_80px] items-center gap-2" key={item.id}>
         <input
           type="text"
-          className="rounded-lg border border-line px-2.5 py-2 text-[13px] focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+          className="rounded-lg border border-line bg-surface px-2.5 py-2 text-[13px] text-ink focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
           value={item.label}
           onChange={(e) => set(list.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))}
         />
@@ -75,7 +75,7 @@ export default function SettingsModal({ onClose }: { onClose: () => void }) {
         <input
           type="number"
           step={0.01}
-          className="m-no-spinner rounded-lg border border-line px-2.5 py-2 text-center font-mono text-[13px] focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+          className="m-no-spinner rounded-lg border border-line bg-surface px-2.5 py-2 text-center font-mono text-[13px] text-ink focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
           value={item.coef}
           onChange={(e) => set(list.map((x, j) => (j === i ? { ...x, coef: parseFloat(e.target.value) } : x)))}
         />
@@ -87,7 +87,7 @@ export default function SettingsModal({ onClose }: { onClose: () => void }) {
       <div className="mb-2 grid grid-cols-[1fr_92px_36px] items-center gap-2" key={item.id}>
         <input
           type="text"
-          className="rounded-lg border border-line px-2.5 py-2 text-[13px] focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+          className="rounded-lg border border-line bg-surface px-2.5 py-2 text-[13px] text-ink focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
           value={item.label}
           onChange={(e) => set(list.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))}
         />
@@ -99,7 +99,7 @@ export default function SettingsModal({ onClose }: { onClose: () => void }) {
           <input
             type="number"
             step={1}
-            className="rounded-lg border border-line px-2.5 py-2 text-center font-mono text-[13px] focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            className="rounded-lg border border-line bg-surface px-2.5 py-2 text-center font-mono text-[13px] text-ink focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
             value={item.pts}
             onChange={(e) => set(list.map((x, j) => (j === i ? { ...x, pts: parseInt(e.target.value) || 0 } : x)))}
           />
