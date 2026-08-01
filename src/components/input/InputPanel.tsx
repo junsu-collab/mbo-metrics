@@ -126,14 +126,14 @@ export default function InputPanel() {
 
   return (
     <section className="border-b border-line bg-surface px-6 py-6 lg:border-b-0 lg:border-r">
-      <p className="m-eyebrow">
-        입력 · INPUT
-        <span className="h-px flex-1 bg-line" />
-      </p>
+      <div className="mb-[18px]">
+        <h2 className="m-panel-title">업무 입력</h2>
+        <p className="m-panel-desc">평가할 업무와 난이도·기여도 계수를 등록하세요</p>
+      </div>
       <MemberSelector />
 
       <fieldset className="mb-3.5 rounded-2xl border border-line bg-surface p-4 shadow-sm">
-        <legend className="px-1.5 font-mono text-xs font-bold uppercase tracking-wide text-primary">업무 정의</legend>
+        <legend className="px-1.5 text-xs font-bold text-primary">업무 정의</legend>
         <div>
           <label className="m-label" htmlFor="taskName">
             업무명
@@ -192,14 +192,17 @@ export default function InputPanel() {
         </div>
       </fieldset>
 
-      <div className="mb-3 overflow-x-auto rounded-lg bg-[#1a1e2e] px-4 py-3.5 font-mono text-xs leading-relaxed text-white/90">
-        <span className="text-muted-2">이 업무의 W =</span> <span className="text-emerald-300">{(dif?.coef ?? 0).toFixed(2)}</span>
-        <span className="mx-1 text-muted">×</span>
-        <span className="text-emerald-300">{(rep?.coef ?? 0).toFixed(2)}</span> <span className="mx-1 text-muted">=</span>{" "}
-        <span className="text-sm font-bold text-white">{k.toFixed(2)}</span>
-        <div className="mt-2 border-t border-white/10 pt-2 text-xs text-white/50">
-          W = 난이도 × 기여도. 점수는 <b className="text-emerald-300">{mbo?.label}</b> 항목(배점 {mbo?.pts})에서 같은 항목 업무들의{" "}
-          <b className="text-white/80">W합계</b>로 환산됩니다.
+      <div className="mb-3.5 rounded-xl bg-canvas-2 px-4 py-3.5">
+        <div className="flex flex-wrap items-baseline gap-2 text-xs">
+          <span className="text-muted">이 업무의 W</span>
+          <span className="text-ink-2">
+            = {(dif?.coef ?? 0).toFixed(2)} × {(rep?.coef ?? 0).toFixed(2)} =
+          </span>
+          <span className="text-lg font-bold tabular-nums text-primary">{k.toFixed(2)}</span>
+        </div>
+        <div className="mt-2 text-xs leading-relaxed text-muted">
+          W = 난이도 × 기여도. 점수는 <b className="text-ink">{mbo?.label}</b> 항목(배점 {mbo?.pts})에서 같은 항목 업무들의{" "}
+          <b className="text-ink">W합계</b>로 환산됩니다.
         </div>
       </div>
 

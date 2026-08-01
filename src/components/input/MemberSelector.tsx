@@ -79,13 +79,13 @@ export default function MemberSelector() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className={
-          "m-focus flex w-full items-center gap-2.5 rounded-lg border bg-surface px-3.5 py-2.5 text-left transition " +
+          "m-focus flex w-full items-center gap-3 rounded-xl border bg-surface px-3.5 py-2.5 text-left transition " +
           (open ? "border-brand-violet shadow-sm" : "border-line hover:border-brand-violet/40")
         }
       >
         {current ? (
           <>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-violet text-[13px] font-bold text-white">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-violet text-sm font-bold text-white">
               {current.slice(0, 1)}
             </span>
             <span className="flex min-w-0 flex-1 flex-col">

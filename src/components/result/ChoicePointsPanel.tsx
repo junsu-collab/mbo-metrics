@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { useAppStore, useSettings } from "../../store/useAppStore";
 import { choiceTargetFromMbo } from "../../lib/calc";
 import type { MemberData } from "../../types";
+import ScoreStepper from "./ScoreStepper";
 
 export default function ChoicePointsPanel({ member }: { member: MemberData }) {
   const settings = useSettings();
@@ -27,33 +28,21 @@ export default function ChoicePointsPanel({ member }: { member: MemberData }) {
         </span>
         <span
           className={
-            "flex items-center gap-1 font-mono " + (choiceOk ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400")
+            "flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold " +
+            (choiceOk ? "bg-emerald-500 text-white" : "bg-amber-500 text-white")
           }
         >
-          합계 {choiceTotal} / {choiceTarget}점 {choiceOk ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : "!"}
+          합계 {choiceTotal} / {choiceTarget}점 {choiceOk && <Check className="h-3 w-3" strokeWidth={3.2} />}
         </span>
       </div>
-      <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-end gap-3">
         {choiceItems.map((x) => {
           const v = member.categoryPts[x.id] != null ? member.categoryPts[x.id] : 0;
           return (
-            <div className="flex flex-1 flex-col gap-1" key={x.id}>
+            <div className="flex min-w-[96px] flex-1 flex-col gap-1.5" key={x.id}>
               <span className="truncate text-xs text-muted">{x.label}</span>
               <div className="flex items-center gap-1.5">
-                <input
-                  type="number"
-                  min={0}
-                  max={choiceTarget}
-                  step={10}
-                  value={v}
-                  placeholder="0"
-                  className="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-center font-mono text-sm font-bold text-ink transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
-                  onChange={(e) => {
-                    let val = Math.round((parseInt(e.target.value) || 0) / 10) * 10;
-                    val = Math.max(0, Math.min(choiceTarget, val));
-                    setCategoryPts(member.name, x.id, val);
-                  }}
-                />
+                <ScoreStepper value={v} min={0} max={choiceTarget} step={10} onChange={(val) => setCategoryPts(member.name, x.id, val)} />
                 <span className="shrink-0 text-xs text-muted">점</span>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, Minus, X } from "lucide-react";
+import { ArrowDown, ArrowUp, BarChart3, Check, ChevronDown, ChevronUp, Minus, X } from "lucide-react";
 import { useAppStore, useMembers, useSettings, useGutOrder } from "../../store/useAppStore";
 import type { CoefItem, MemberData } from "../../types";
 import { getP } from "../../lib/calc";
@@ -211,7 +211,9 @@ export default function SimulatorModal({ onClose }: { onClose: () => void }) {
     <div className="m-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="m-modal max-w-[780px]">
         <div className="m-modal-header">
-          <span className="m-mark">SIM</span>
+          <span className="m-modal-icon">
+            <BarChart3 className="h-[18px] w-[18px]" strokeWidth={2.25} />
+          </span>
           <h2 className="flex-1 text-base font-bold">팀 순위 시뮬레이터</h2>
           <button className="m-x" aria-label="닫기" onClick={onClose}>
             <X className="h-4 w-4" strokeWidth={2.25} />

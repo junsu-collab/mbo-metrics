@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, X } from "lucide-react";
+import { Plus, Settings as SettingsIcon, X } from "lucide-react";
 import { useAppStore, useSettings } from "../../store/useAppStore";
 import type { CoefItem, MboItem, Settings } from "../../types";
 import { defaults, uid } from "../../lib/defaults";
@@ -147,7 +147,9 @@ export default function SettingsModal({ onClose }: { onClose: () => void }) {
     <div className="m-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="m-modal">
         <div className="m-modal-header">
-          <span className="m-mark">SET</span>
+          <span className="m-modal-icon">
+            <SettingsIcon className="h-[18px] w-[18px]" strokeWidth={2} />
+          </span>
           <h2 className="flex-1 text-base font-bold">설정</h2>
           <button className="m-x" aria-label="닫기" onClick={onClose}>
             <X className="h-4 w-4" strokeWidth={2.25} />
