@@ -75,7 +75,7 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
             onClick={toggleFormulas}
           >
             <Calculator className="h-3.5 w-3.5" strokeWidth={2.25} />
-            수식
+            계산식
           </button>
           <button className="m-btn m-btn-sm px-2 whitespace-nowrap" onClick={onOpenAllTasks}>
             <List className="h-3.5 w-3.5" strokeWidth={2.25} />
