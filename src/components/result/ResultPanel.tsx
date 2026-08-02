@@ -67,7 +67,7 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
         <div className="flex gap-2">
           <button className="m-btn m-btn-sm px-2 whitespace-nowrap" disabled={categories.length === 0} onClick={toggleAll}>
             {someOpen ? <Minimize2 className="h-3.5 w-3.5" strokeWidth={2.25} /> : <Maximize2 className="h-3.5 w-3.5" strokeWidth={2.25} />}
-            {someOpen ? "모두 접기" : "모두 펼치기"}
+            {someOpen ? "접기" : "펼치기"}
           </button>
           <button
             className={"m-btn m-btn-sm px-2 whitespace-nowrap " + (showFormulas ? "border-primary bg-primary-soft text-primary" : "")}
@@ -75,7 +75,7 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
             onClick={toggleFormulas}
           >
             <Calculator className="h-3.5 w-3.5" strokeWidth={2.25} />
-            계산 수식
+            수식
           </button>
           <button className="m-btn m-btn-sm px-2 whitespace-nowrap" onClick={onOpenAllTasks}>
             <List className="h-3.5 w-3.5" strokeWidth={2.25} />
@@ -83,7 +83,7 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
           </button>
           <button className="m-btn m-btn-sm px-2 whitespace-nowrap" onClick={onExcel}>
             <Download className="h-3.5 w-3.5" strokeWidth={2.25} />
-            엑셀로 저장
+            엑셀 저장
           </button>
         </div>
       </div>
