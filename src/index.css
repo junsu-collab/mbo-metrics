@@ -90,7 +90,8 @@
     @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface
       px-4 py-2.5 text-sm font-semibold text-ink-2 transition
       hover:border-primary hover:text-primary
-      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface
+      disabled:pointer-events-none disabled:opacity-40;
   }
   .m-btn-sm {
     @apply px-3 py-2 text-[13px];
@@ -229,9 +230,36 @@
     animation: m-toast-in-kf 0.18s ease-out;
   }
 
-  /* 레이아웃 */
-  .m-eyebrow {
-    @apply mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[2px] text-muted;
+  /* 패널 헤더 (조용한 제목형: 큰 제목 + 보조설명) */
+  .m-panel-title {
+    @apply m-0 text-[15px] font-bold text-ink;
+  }
+  .m-panel-desc {
+    @apply mt-[3px] text-xs text-muted;
+  }
+
+  /* 스코어 스테퍼 (10단위 증감 입력) */
+  .m-stepper {
+    @apply flex items-stretch overflow-hidden rounded-lg border border-line bg-surface transition
+      focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30;
+  }
+  .m-stepper-input {
+    @apply w-full min-w-0 border-none bg-transparent px-1 py-1.5 text-center text-sm font-bold text-ink tabular-nums
+      focus:outline-none;
+  }
+  .m-stepper-spin {
+    @apply flex shrink-0 flex-col border-l border-line;
+  }
+  .m-stepper-spin button {
+    @apply flex w-6 flex-1 items-center justify-center text-muted transition hover:bg-canvas hover:text-primary;
+  }
+  .m-stepper-spin button + button {
+    @apply border-t border-line;
+  }
+
+  /* 모달 헤더 아이콘 타일 (SET/SIM/ALL 코드칩 대체) */
+  .m-modal-icon {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-canvas-2 text-primary;
   }
 
   /* 모달 */
@@ -239,7 +267,7 @@
     @apply fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm;
   }
   .m-modal {
-    @apply flex max-h-[90vh] w-full max-w-[620px] flex-col overflow-hidden rounded-2xl bg-surface shadow-2xl;
+    @apply flex max-h-[90vh] w-full max-w-[620px] flex-col overflow-hidden rounded-2xl bg-surface text-ink shadow-2xl;
   }
   .m-modal-header {
     @apply flex flex-shrink-0 items-center gap-3 border-b border-line px-6 py-4;

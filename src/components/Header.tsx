@@ -46,23 +46,17 @@ export default function Header({ onOpenSettings, onOpenSim }: Props) {
   };
 
   return (
-    <header className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-line bg-surface px-6 py-3">
+    <header className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-line bg-surface px-6 py-3 text-ink">
       <span className="m-mark">MBO</span>
-      <h1 className="m-0 text-base font-bold tracking-tight">
+      <h1 className="m-0 text-base font-bold tracking-tight text-ink">
         <a
           href="guide.html"
           title="MBO Metrics 소개 가이드 열기"
-          className="m-focus rounded-md underline-offset-4 decoration-primary/40 decoration-2 hover:underline"
+          className="m-focus rounded-md text-ink underline-offset-4 decoration-primary/40 decoration-2 hover:underline"
         >
           뉴스디자인팀 업무평가 <span className="text-primary">Metrics</span>
         </a>
       </h1>
-      <span
-        className="hidden max-w-[340px] truncate rounded-md border border-line bg-canvas px-2.5 py-1 font-mono text-xs text-muted xl:inline-block"
-        title="항목 점수 = (항목 W합계 × S ÷ 기준 상한) × 배점"
-      >
-        항목 점수 = (항목 W합계 × S ÷ 기준 상한) × 배점
-      </span>
       <span className="flex-1" />
       <div className="flex items-center gap-1.5 rounded-lg border border-line bg-surface py-1 pl-3 pr-1.5">
         <span className="font-mono text-[10px] font-semibold uppercase tracking-wide text-muted">평가 연도</span>

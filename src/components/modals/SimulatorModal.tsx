@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, Minus, X } from "lucide-react";
+import { ArrowDown, ArrowUp, BarChart3, Check, ChevronDown, ChevronUp, Minus, X } from "lucide-react";
 import { useAppStore, useMembers, useSettings, useGutOrder } from "../../store/useAppStore";
 import type { CoefItem, MemberData } from "../../types";
 import { getP } from "../../lib/calc";
@@ -211,8 +211,10 @@ export default function SimulatorModal({ onClose }: { onClose: () => void }) {
     <div className="m-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="m-modal max-w-[780px]">
         <div className="m-modal-header">
-          <span className="m-mark">SIM</span>
-          <h2 className="flex-1 text-base font-bold">팀 순위 시뮬레이터</h2>
+          <span className="m-modal-icon">
+            <BarChart3 className="h-[18px] w-[18px]" strokeWidth={2.25} />
+          </span>
+          <h2 className="flex-1 text-base font-bold text-ink">팀 순위 시뮬레이터</h2>
           <button className="m-x" aria-label="닫기" onClick={onClose}>
             <X className="h-4 w-4" strokeWidth={2.25} />
           </button>
@@ -279,7 +281,7 @@ export default function SimulatorModal({ onClose }: { onClose: () => void }) {
                 {gut.map((name, i) => (
                   <div className="grid grid-cols-[32px_1fr_auto_auto] items-center gap-3 border-b border-line px-3.5 py-2.5 last:border-b-0" key={name}>
                     <span className="text-center font-mono text-muted">{i + 1}</span>
-                    <b className="font-semibold">{name}</b>
+                    <b className="font-semibold text-ink">{name}</b>
                     <button
                       className="m-focus flex h-6 w-6 items-center justify-center rounded-lg border border-line bg-surface text-ink-2 transition hover:border-primary hover:text-primary disabled:cursor-default disabled:opacity-30"
                       disabled={i === 0}
@@ -318,7 +320,7 @@ export default function SimulatorModal({ onClose }: { onClose: () => void }) {
                     >
                       <div className="text-center font-mono text-xl font-bold text-primary">{cr}</div>
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">
                           {m.name}
                           <span className="rounded-md bg-canvas-2 px-2 py-0.5 font-mono text-xs font-semibold text-muted">체감 {gr}위</span>
                           {d > 0 ? (

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, X } from "lucide-react";
+import { Check, List, X } from "lucide-react";
 import { useAppStore, useMembers, useSettings } from "../../store/useAppStore";
 import type { Task } from "../../types";
 import { groupBySimilarity } from "../../lib/similarity";
@@ -103,8 +103,10 @@ export default function AllTasksModal({ onClose }: { onClose: () => void }) {
     <div className="m-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="m-modal max-w-[780px]">
         <div className="m-modal-header">
-          <span className="m-mark">ALL</span>
-          <h2 className="flex-1 text-base font-bold">
+          <span className="m-modal-icon">
+            <List className="h-[18px] w-[18px]" strokeWidth={2.25} />
+          </span>
+          <h2 className="flex-1 text-base font-bold text-ink">
             모든 업무 <span className="text-[13px] font-normal text-muted">({filtered.length}개)</span>
           </h2>
           <button className="m-x" aria-label="닫기" onClick={onClose}>

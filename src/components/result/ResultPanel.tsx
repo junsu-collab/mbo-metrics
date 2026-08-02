@@ -1,4 +1,5 @@
-import { Calculator, ClipboardList, Download, List, UserRound } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Calculator, ClipboardList, Download, List, Maximize2, Minimize2, UserRound } from "lucide-react";
 import { useMembers, useSettings, useCurrentMemberName } from "../../store/useAppStore";
 import { useUiStore } from "../../store/useUiStore";
 import { memberSlots, memberTotal } from "../../lib/calc";
@@ -23,6 +24,18 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
   const taskCount = m?.tasks.length ?? 0;
   const categories = m ? memberSlots(m, settings).filter((r) => r.n > 0) : [];
 
+  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  useEffect(() => setCollapsed(new Set()), [current]);
+  const someOpen = categories.some((r) => !collapsed.has(r.mbo.id));
+  const toggleAll = () => setCollapsed(someOpen ? new Set(categories.map((r) => r.mbo.id)) : new Set());
+  const toggleOne = (id: string) =>
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
   const onExcel = () => {
     if (!m) {
       toast("내보낼 업무가 없습니다");
@@ -32,33 +45,37 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
   };
 
   return (
-    <section className="bg-canvas px-6 py-6">
-      <p className="m-eyebrow">
-        집계 · RESULT
-        <span className="h-px flex-1 bg-line" />
-      </p>
+    <section className="bg-canvas px-6 py-6 text-ink">
+      <div className="mb-[18px]">
+        <h2 className="m-panel-title">평가 집계</h2>
+        <p className="m-panel-desc">항목별 환산 점수와 종합 점수를 확인하세요</p>
+      </div>
 
       {/* 총점 카드 */}
-      <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-br from-primary to-primary-strong px-5 py-4 text-white shadow-md shadow-primary/20">
+      <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-primary px-5 py-[18px] text-white shadow-sm shadow-primary/30">
         <div className="flex items-baseline gap-2.5 overflow-hidden">
           <span className="shrink-0 text-sm font-semibold text-white/70">{current || "—"} · 종합 점수</span>
-          <span className="font-mono text-4xl font-bold leading-none tabular-nums">{total.toFixed(2)}</span>
+          <span className="text-[38px] font-bold leading-none tracking-tight tabular-nums">{total.toFixed(2)}</span>
           <span className="shrink-0 text-sm font-medium text-white/70">점</span>
         </div>
-        <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold">{taskCount} 업무</span>
+        <span className="shrink-0 rounded-full bg-white/[.18] px-3 py-1.5 text-xs font-semibold">{taskCount} 업무</span>
       </div>
 
       {/* 툴바 */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-y-2">
         <strong className="text-sm font-bold text-ink-2">등록된 업무 리스트</strong>
         <div className="flex gap-2">
+          <button className="m-btn m-btn-sm px-2 whitespace-nowrap" disabled={categories.length === 0} onClick={toggleAll}>
+            {someOpen ? <Minimize2 className="h-3.5 w-3.5" strokeWidth={2.25} /> : <Maximize2 className="h-3.5 w-3.5" strokeWidth={2.25} />}
+            {someOpen ? "접기" : "펼치기"}
+          </button>
           <button
             className={"m-btn m-btn-sm px-2 whitespace-nowrap " + (showFormulas ? "border-primary bg-primary-soft text-primary" : "")}
             title={showFormulas ? "계산 수식 숨기기" : "계산 수식 보기"}
             onClick={toggleFormulas}
           >
             <Calculator className="h-3.5 w-3.5" strokeWidth={2.25} />
-            계산 수식
+            계산식
           </button>
           <button className="m-btn m-btn-sm px-2 whitespace-nowrap" onClick={onOpenAllTasks}>
             <List className="h-3.5 w-3.5" strokeWidth={2.25} />
@@ -66,7 +83,7 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
           </button>
           <button className="m-btn m-btn-sm px-2 whitespace-nowrap" onClick={onExcel}>
             <Download className="h-3.5 w-3.5" strokeWidth={2.25} />
-            엑셀로 저장
+            엑셀 저장
           </button>
         </div>
       </div>
@@ -94,7 +111,15 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
                 </div>
               </div>
             ) : (
-              categories.map((r) => <CategoryCard key={r.mbo.id} result={r} memberName={m.name} />)
+              categories.map((r) => (
+                <CategoryCard
+                  key={r.mbo.id}
+                  result={r}
+                  memberName={m.name}
+                  open={!collapsed.has(r.mbo.id)}
+                  onToggle={() => toggleOne(r.mbo.id)}
+                />
+              ))
             )}
           </>
         )}
