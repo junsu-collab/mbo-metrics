@@ -152,18 +152,23 @@ export default function InputPanel() {
           <label className="m-label" htmlFor="mboSel">
             MBO 항목 (배점)
           </label>
-          <select id="mboSel" className="m-input cursor-pointer" value={mboId} onChange={(e) => setMboId(e.target.value)}>
+          <select
+            id="mboSel"
+            className={`m-input cursor-pointer ${unclassified ? "text-muted" : ""}`}
+            value={mboId}
+            onChange={(e) => setMboId(e.target.value)}
+          >
             {settings.mbo.map((item) => {
               const effPts = current && members[current]?.categoryPts?.[item.id] != null ? members[current].categoryPts[item.id] : item.pts;
               const tag = item.choice ? ` [선택 ${effPts}점]` : ` · ${effPts}점`;
               return (
-                <option key={item.id} value={item.id}>
+                <option key={item.id} value={item.id} className="text-ink">
                   {item.label}
                   {tag}
                 </option>
               );
             })}
-            <option value={UNCLASSIFIED_MBO.id}>{UNCLASSIFIED_MBO.label} · 0점</option>
+            <option value={UNCLASSIFIED_MBO.id} className="text-muted">{UNCLASSIFIED_MBO.label}</option>
           </select>
         </div>
         <div className="mt-2.5 grid grid-cols-2 gap-2.5">

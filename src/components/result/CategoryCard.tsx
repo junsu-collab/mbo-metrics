@@ -93,25 +93,25 @@ export default function CategoryCard({
       {/* 헤더 (클릭 시 토글) */}
       <div className="flex cursor-pointer select-none items-center justify-between p-4" onClick={onToggle}>
         <div className="flex items-center gap-2.5">
-          <span className="text-sm font-bold text-ink">{r.mbo.label}</span>
+          <span className={`text-sm font-bold ${unclassified ? "text-muted" : "text-ink"}`}>{r.mbo.label}</span>
           <span className="rounded-full bg-canvas px-2 py-0.5 text-xs font-medium text-muted">{r.n} 업무</span>
         </div>
         <div className="flex items-center gap-3.5">
-          <div className="flex items-baseline gap-1">
-            {unclassified ? (
-              <span className="text-xs font-medium text-muted">0점</span>
-            ) : r.status === "ok" ? (
-              <>
-                <span className="text-2xl font-bold tabular-nums text-primary">{r.pts.toFixed(1)}</span>
-                <span className="text-xs font-medium text-muted">/ {r.effPts}</span>
-              </>
-            ) : (
-              <>
-                <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">미평가</span>
-                <span className="ml-1 text-xs font-medium text-muted">/ {r.effPts}</span>
-              </>
-            )}
-          </div>
+          {!unclassified && (
+            <div className="flex items-baseline gap-1">
+              {r.status === "ok" ? (
+                <>
+                  <span className="text-2xl font-bold tabular-nums text-primary">{r.pts.toFixed(1)}</span>
+                  <span className="text-xs font-medium text-muted">/ {r.effPts}</span>
+                </>
+              ) : (
+                <>
+                  <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">미평가</span>
+                  <span className="ml-1 text-xs font-medium text-muted">/ {r.effPts}</span>
+                </>
+              )}
+            </div>
+          )}
           <ChevronDown
             className={"h-[18px] w-[18px] shrink-0 text-muted-2 transition-transform duration-200 " + (open ? "" : "-rotate-90")}
             strokeWidth={2.25}

@@ -51,8 +51,8 @@ export default function TaskRow({ task, memberName, mboId, globalIndex, multiTas
         >
           <option value="" disabled>항목 변경</option>
           {destinations.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.label}{item.id === UNCLASSIFIED_MBO.id ? " · 0점" : ""}
+            <option key={item.id} value={item.id} className={item.id === UNCLASSIFIED_MBO.id ? "text-muted" : undefined}>
+              {item.label}
             </option>
           ))}
         </select>
