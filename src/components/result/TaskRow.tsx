@@ -57,10 +57,10 @@ export default function TaskRow({ task, memberName, mboId, globalIndex, multiTas
           ))}
         </select>
       </div>
-      <div className="flex flex-col gap-1.5 px-2 pb-3 pt-0 sm:col-span-2 sm:pt-3">
-        <div className="flex items-center gap-1.5">
+      <div className="flex min-w-0 flex-col gap-1.5 pb-3 pl-4 pr-1 sm:col-span-2 sm:px-2 sm:pt-3">
+        <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:gap-1.5">
           <select
-            className="m-select w-full text-xs"
+            className="m-select w-full text-xs max-sm:min-w-0 max-sm:truncate"
             value={task.difficultyId}
             onChange={(e) => updateTaskCoef(memberName, task.uid, { difficultyId: e.target.value })}
           >
@@ -71,7 +71,7 @@ export default function TaskRow({ task, memberName, mboId, globalIndex, multiTas
             ))}
           </select>
           <select
-            className="m-select w-full text-xs"
+            className="m-select w-full text-xs max-sm:min-w-0 max-sm:truncate"
             value={task.reportId}
             onChange={(e) => updateTaskCoef(memberName, task.uid, { reportId: e.target.value })}
           >
