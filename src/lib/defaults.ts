@@ -1,4 +1,6 @@
-import type { Settings } from "../types";
+import type { MboItem, Settings } from "../types";
+
+export const UNCLASSIFIED_MBO: MboItem = { id: "unclassified", label: "미분류", pts: 0 };
 
 /** 문서 기본 계수 (8장 운영 초기값) — vanilla defaults()와 동일. */
 export function defaults(): Settings {

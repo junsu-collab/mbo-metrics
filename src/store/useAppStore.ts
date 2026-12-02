@@ -3,7 +3,7 @@ import { persist, type PersistStorage, type StorageValue } from "zustand/middlew
 import { immer } from "zustand/middleware/immer";
 import { useShallow } from "zustand/react/shallow";
 import type { AppState, MboItem, CoefItem, MemberData, Settings, Task, YearData } from "../types";
-import { defaults } from "../lib/defaults";
+import { defaults, UNCLASSIFIED_MBO } from "../lib/defaults";
 import { migrateMember, migrateSettings, migrateYears } from "../lib/migrate";
 import { clone } from "../lib/utils";
 
@@ -15,6 +15,7 @@ interface Actions {
   deleteMember: (name: string) => void;
   addTask: (task: Task) => void;
   deleteTask: (memberName: string, index: number) => void;
+  moveTask: (memberName: string, uid: string, mboId: string) => void;
   updateTaskCoef: (memberName: string, uid: string, patch: { difficultyId?: string; reportId?: string }) => void;
   setTaskPRatio: (memberName: string, mboId: string, uid: string, value: number) => void;
   setCategoryScore: (memberName: string, mboId: string, key: "leader" | "member", value: number | null) => void;
@@ -155,6 +156,22 @@ export const useAppStore = create<Store>()(
           const t = m.tasks[index];
           if (t && t.uid) Object.values(m.taskPRatios).forEach((wmap) => delete wmap[t.uid]);
           m.tasks.splice(index, 1);
+        }),
+
+      moveTask: (memberName, uid, mboId) =>
+        set((s) => {
+          const yd = cur(s);
+          if (!yd) return;
+          const member = yd.members[memberName];
+          const task = member?.tasks.find((t) => t.uid === uid);
+          const target = mboId === UNCLASSIFIED_MBO.id ? UNCLASSIFIED_MBO : yd.settings.mbo.find((item) => item.id === mboId);
+          if (!task || !target || task.mboId === target.id) return;
+
+          const oldRatios = member.taskPRatios[task.mboId];
+          if (oldRatios) delete oldRatios[uid];
+          task.mboId = target.id;
+          task.mboLabelSnap = target.label;
+          task.mboPtsSnap = target.pts;
         }),
 
       updateTaskCoef: (memberName, uid, patch) =>

@@ -1,6 +1,6 @@
 import * as XLSX from "xlsx";
 import type { MemberData, Settings } from "../types";
-import { maxWS, memberSlots, memberTotal, taskValues } from "./calc";
+import { maxWS, memberTaskCategories, memberTotal, taskValues } from "./calc";
 
 /** 개인 업무 상세 엑셀 (vanilla exportExcel와 동일 컬럼) */
 export function exportExcel(member: MemberData, s: Settings, toast: (m: string) => void): void {
@@ -16,23 +16,24 @@ export function exportExcel(member: MemberData, s: Settings, toast: (m: string) 
     "업무 W", "항목 팀장S", "항목 팀원S", "항목 S환산", "항목 W합계", "기준 상한", "항목 비율%", "항목 점수",
   ];
   const rows: (string | number)[][] = [];
-  memberSlots(m, s)
-    .filter((r) => r.n > 0)
+  memberTaskCategories(m, s)
     .forEach((r) => {
+      const unclassified = r.status === "unclassified";
       const ss = (m.categoryScores && m.categoryScores[r.mbo.id]) || { leader: null, member: null };
       r.tasks.forEach((t, i) => {
         const { dif, rep } = taskValues(t, s);
         const k = dif.coef * rep.coef;
         const first = i === 0;
+        const scoredCategoryStart = first && !unclassified;
         const wPct = Math.round((r.pRatios[i] || 0) * 100);
         rows.push([
           n, first ? r.mbo.label : "", first ? r.effPts : "", t.taskName,
-          wPct,
+          unclassified ? "" : wPct,
           dif.label, dif.coef, rep.label, rep.coef, +k.toFixed(3),
-          first ? (ss.leader ?? "미입력") : "", first ? (ss.member ?? "미입력") : "",
-          first ? (r.conv != null ? +r.conv.toFixed(3) : "미평가") : "",
-          first ? +r.weightedW.toFixed(3) : "", first ? +ceil.toFixed(2) : "",
-          first ? (r.status === "ok" ? +(r.ratio * 100).toFixed(1) : "—") : "",
+          scoredCategoryStart ? (ss.leader ?? "미입력") : "", scoredCategoryStart ? (ss.member ?? "미입력") : "",
+          scoredCategoryStart ? (r.conv != null ? +r.conv.toFixed(3) : "미평가") : "",
+          scoredCategoryStart ? +r.weightedW.toFixed(3) : "", scoredCategoryStart ? +ceil.toFixed(2) : "",
+          scoredCategoryStart ? (r.status === "ok" ? +(r.ratio * 100).toFixed(1) : "—") : "",
           first ? (r.status === "ok" ? +r.pts.toFixed(2) : 0) : "",
         ] as (string | number)[]);
       });

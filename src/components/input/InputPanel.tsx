@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Download, Plus, Upload } from "lucide-react";
 import { useAppStore, useMembers, useSettings, useCurrentMemberName, snapshot } from "../../store/useAppStore";
 import type { Task } from "../../types";
-import { uid } from "../../lib/defaults";
+import { UNCLASSIFIED_MBO, uid } from "../../lib/defaults";
 import { taskValues } from "../../lib/calc";
 import { download, ymd6 } from "../../lib/utils";
 import { toast } from "../../store/useToastStore";
@@ -36,12 +36,13 @@ export default function InputPanel() {
 
   // 설정 변경으로 선택 id가 사라지면 기본값으로 보정
   useEffect(() => {
-    setMboId((v) => pickId(settings.mbo, v, "뉴스그래픽 범위와 완성도"));
+    setMboId((v) => pickId([...settings.mbo, UNCLASSIFIED_MBO], v, "뉴스그래픽 범위와 완성도"));
     setDifficultyId((v) => pickId(settings.difficulty, v, "일반"));
     setReportId((v) => pickId(settings.report, v));
   }, [settings]);
 
-  const mbo = settings.mbo.find((x) => x.id === mboId);
+  const unclassified = mboId === UNCLASSIFIED_MBO.id;
+  const mbo = unclassified ? UNCLASSIFIED_MBO : settings.mbo.find((x) => x.id === mboId);
   const dif = settings.difficulty.find((x) => x.id === difficultyId);
   const rep = settings.report.find((x) => x.id === reportId);
   const k = (dif?.coef ?? 0) * (rep?.coef ?? 0);
@@ -73,7 +74,7 @@ export default function InputPanel() {
     };
     addTask(t);
     const { dif: d, rep: r } = taskValues(t, settings);
-    toast(`"${name}" 추가됨 · W ${(d.coef * r.coef).toFixed(2)} · 우측에서 항목 S 입력`);
+    toast(`"${name}" 추가됨 · W ${(d.coef * r.coef).toFixed(2)}${unclassified ? " · 점수 집계 제외" : " · 우측에서 항목 S 입력"}`);
     setTaskName("");
   };
 
@@ -151,17 +152,23 @@ export default function InputPanel() {
           <label className="m-label" htmlFor="mboSel">
             MBO 항목 (배점)
           </label>
-          <select id="mboSel" className="m-input cursor-pointer" value={mboId} onChange={(e) => setMboId(e.target.value)}>
+          <select
+            id="mboSel"
+            className={`m-input cursor-pointer ${unclassified ? "text-muted" : ""}`}
+            value={mboId}
+            onChange={(e) => setMboId(e.target.value)}
+          >
             {settings.mbo.map((item) => {
               const effPts = current && members[current]?.categoryPts?.[item.id] != null ? members[current].categoryPts[item.id] : item.pts;
               const tag = item.choice ? ` [선택 ${effPts}점]` : ` · ${effPts}점`;
               return (
-                <option key={item.id} value={item.id}>
+                <option key={item.id} value={item.id} className="text-ink">
                   {item.label}
                   {tag}
                 </option>
               );
             })}
+            <option value={UNCLASSIFIED_MBO.id} className="text-muted">{UNCLASSIFIED_MBO.label}</option>
           </select>
         </div>
         <div className="mt-2.5 grid grid-cols-2 gap-2.5">
@@ -201,8 +208,10 @@ export default function InputPanel() {
           <span className="text-lg font-bold tabular-nums text-primary">{k.toFixed(2)}</span>
         </div>
         <div className="mt-2 text-xs leading-relaxed text-muted">
-          W = 난이도 × 기여도. 점수는 <b className="text-ink">{mbo?.label}</b> 항목(배점 {mbo?.pts})에서 같은 항목 업무들의{" "}
-          <b className="text-ink">W합계</b>로 환산됩니다.
+          {unclassified ? "미분류 업무는 MBO 항목으로 옮길 때까지 점수에 반영되지 않습니다." : (
+            <>W = 난이도 × 기여도. 점수는 <b className="text-ink">{mbo?.label}</b> 항목(배점 {mbo?.pts})에서 같은 항목 업무들의{" "}
+            <b className="text-ink">W합계</b>로 환산됩니다.</>
+          )}
         </div>
       </div>
 

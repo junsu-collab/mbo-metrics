@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Calculator, ClipboardList, Download, List, Maximize2, Minimize2, UserRound } from "lucide-react";
 import { useMembers, useSettings, useCurrentMemberName } from "../../store/useAppStore";
 import { useUiStore } from "../../store/useUiStore";
-import { memberSlots, memberTotal } from "../../lib/calc";
+import { memberTaskCategories, memberTotal } from "../../lib/calc";
 import { exportExcel } from "../../lib/excel";
 import { toast } from "../../store/useToastStore";
 import ChoicePointsPanel from "./ChoicePointsPanel";
@@ -22,7 +22,7 @@ export default function ResultPanel({ onOpenAllTasks }: Props) {
 
   const total = m ? memberTotal(m, settings) : 0;
   const taskCount = m?.tasks.length ?? 0;
-  const categories = m ? memberSlots(m, settings).filter((r) => r.n > 0) : [];
+  const categories = m ? memberTaskCategories(m, settings) : [];
 
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   useEffect(() => setCollapsed(new Set()), [current]);

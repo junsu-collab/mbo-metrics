@@ -1,4 +1,5 @@
 import type { CategoryResult, CoefItem, MboItem, MemberData, Settings, Task } from "../types";
+import { UNCLASSIFIED_MBO } from "./defaults";
 
 // ===== 점수 엔진 (vanilla v4.2와 수식·소수점까지 동일) =====
 //   W = 난이도 계수 × 기여도 계수                      ← 업무별
@@ -85,6 +86,9 @@ export function categoryConv(m: MemberData, mboId: string, s: Settings): number 
 /** 항목 1개 결과. status: ok | noscore(업무 있음·S 없음) | empty(업무 0) */
 export function categoryResult(m: MemberData, mboItem: MboItem, s: Settings): CategoryResult {
   const tasks = m.tasks.filter((t) => t.mboId === mboItem.id);
+  if (mboItem.id === UNCLASSIFIED_MBO.id) {
+    return { pts: 0, status: "unclassified", n: tasks.length, weightedW: 0, conv: null, ratio: 0, mbo: mboItem, effPts: 0, tasks, pRatios: [] };
+  }
   const pts = m.categoryPts && m.categoryPts[mboItem.id] != null ? m.categoryPts[mboItem.id] : mboItem.pts;
   if (!tasks.length) {
     return { pts: 0, status: "empty", n: 0, weightedW: 0, conv: null, ratio: 0, mbo: mboItem, effPts: pts, tasks, pRatios: [] };
@@ -101,6 +105,10 @@ export function categoryResult(m: MemberData, mboItem: MboItem, s: Settings): Ca
 
 export function memberSlots(m: MemberData, s: Settings): CategoryResult[] {
   return s.mbo.map((mboItem) => categoryResult(m, mboItem, s));
+}
+
+export function memberTaskCategories(m: MemberData, s: Settings): CategoryResult[] {
+  return [...memberSlots(m, s), categoryResult(m, UNCLASSIFIED_MBO, s)].filter((r) => r.n > 0);
 }
 
 export function memberTotal(m: MemberData | undefined, s: Settings): number {
