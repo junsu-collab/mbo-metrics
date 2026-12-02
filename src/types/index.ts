@@ -86,7 +86,7 @@ export interface AppState {
 /** 항목(MBO) 1개 계산 결과 */
 export interface CategoryResult {
   pts: number;
-  status: "ok" | "noscore" | "empty";
+  status: "ok" | "noscore" | "empty" | "unclassified";
   n: number;
   weightedW: number;
   conv: number | null;

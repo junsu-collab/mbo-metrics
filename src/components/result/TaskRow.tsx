@@ -2,6 +2,8 @@ import { X } from "lucide-react";
 import { useAppStore, useSettings } from "../../store/useAppStore";
 import { useUiStore } from "../../store/useUiStore";
 import type { Task } from "../../types";
+import { UNCLASSIFIED_MBO } from "../../lib/defaults";
+import { toast } from "../../store/useToastStore";
 import { taskValues } from "../../lib/calc";
 import ImportanceSlider from "./ImportanceSlider";
 
@@ -17,6 +19,8 @@ interface Props {
 
 export default function TaskRow({ task, memberName, mboId, globalIndex, multiTask, rawValue, displayPct }: Props) {
   const settings = useSettings();
+  const moveTask = useAppStore((s) => s.moveTask);
+  const destinations = [...settings.mbo, UNCLASSIFIED_MBO].filter((item) => item.id !== mboId);
   const updateTaskCoef = useAppStore((s) => s.updateTaskCoef);
   const setTaskPRatio = useAppStore((s) => s.setTaskPRatio);
   const deleteTask = useAppStore((s) => s.deleteTask);
@@ -27,13 +31,31 @@ export default function TaskRow({ task, memberName, mboId, globalIndex, multiTas
 
   return (
     <div className="grid grid-cols-[1fr_40px] items-start border-t border-line sm:grid-cols-[1fr_132px_132px_40px]">
-      <div className="col-span-2 px-4 py-3 sm:col-span-1 sm:self-center">
-        <b className="font-semibold text-ink">{task.taskName || "(무제 업무)"}</b>
+      <div className="col-span-2 min-w-0 px-4 py-3 sm:col-span-1 sm:self-center">
+        <b className="break-words font-semibold text-ink">{task.taskName || "(무제 업무)"}</b>
         {showFormulas && (
           <div className="mt-0.5 font-mono text-xs text-muted">
             난이도 {dif.coef.toFixed(2)} × 기여도 {rep.coef.toFixed(2)} = W {k.toFixed(2)}
           </div>
         )}
+        <select
+          aria-label={`${task.taskName || "업무"} MBO 항목 변경`}
+          className="m-select mt-1.5 block w-full max-w-48 truncate text-xs"
+          value=""
+          onChange={(e) => {
+            const target = destinations.find((item) => item.id === e.target.value);
+            if (!target) return;
+            moveTask(memberName, task.uid, target.id);
+            toast(`“${task.taskName}” → ${target.label}`);
+          }}
+        >
+          <option value="" disabled>항목 변경</option>
+          {destinations.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label}{item.id === UNCLASSIFIED_MBO.id ? " · 0점" : ""}
+            </option>
+          ))}
+        </select>
       </div>
       <div className="flex flex-col gap-1.5 px-2 pb-3 pt-0 sm:col-span-2 sm:pt-3">
         <div className="flex items-center gap-1.5">

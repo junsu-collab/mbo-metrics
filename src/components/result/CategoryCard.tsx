@@ -2,7 +2,7 @@ import { ChevronDown, Copy } from "lucide-react";
 import { useAppStore, useMembers, useSettings } from "../../store/useAppStore";
 import { useUiStore } from "../../store/useUiStore";
 import type { CategoryResult } from "../../types";
-import { getP, maxWS, taskValues } from "../../lib/calc";
+import { maxWS, taskValues } from "../../lib/calc";
 import { toast } from "../../store/useToastStore";
 import TaskRow from "./TaskRow";
 
@@ -29,7 +29,8 @@ export default function CategoryCard({
   const id = r.mbo.id;
   const ss = member?.categoryScores[id] || { leader: null, member: null };
   const ceil = maxWS(settings);
-  const multiTask = r.tasks.length > 1;
+  const unclassified = r.status === "unclassified";
+  const multiTask = !unclassified && r.tasks.length > 1;
 
   const note =
     r.conv != null
@@ -43,11 +44,10 @@ export default function CategoryCard({
       toast("복사할 업무가 없습니다");
       return;
     }
-    const pRatios = getP(member, id, r.tasks);
     const parts = r.tasks.map((t, i) => {
       const { dif, rep } = taskValues(t, settings);
-      const wPct = Math.round(pRatios[i] * 100);
-      return `${t.taskName || "(무제)"} '난이도 ${dif.label}', '기여도 ${rep.label}', '중요도 ${wPct}%'`;
+      const importance = unclassified ? "" : `, '중요도 ${Math.round(r.pRatios[i] * 100)}%'`;
+      return `${t.taskName || "(무제)"} '난이도 ${dif.label}', '기여도 ${rep.label}'${importance}`;
     });
     const text = parts.join(" | ");
     navigator.clipboard.writeText(text).then(
@@ -98,7 +98,9 @@ export default function CategoryCard({
         </div>
         <div className="flex items-center gap-3.5">
           <div className="flex items-baseline gap-1">
-            {r.status === "ok" ? (
+            {unclassified ? (
+              <span className="text-xs font-medium text-muted">0점</span>
+            ) : r.status === "ok" ? (
               <>
                 <span className="text-2xl font-bold tabular-nums text-primary">{r.pts.toFixed(1)}</span>
                 <span className="text-xs font-medium text-muted">/ {r.effPts}</span>
@@ -120,17 +122,19 @@ export default function CategoryCard({
       {open && (
         <>
           {/* S 점수 행 */}
-          <div className="flex flex-wrap items-center gap-3 border-t border-line bg-canvas/60 px-4 py-3">
-            <label className="flex items-center gap-1.5 text-xs">
-              <span className="rounded-md bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary">팀장</span>
-              {scoreSelect("leader", ss.leader)}
-            </label>
-            <label className="flex items-center gap-1.5 text-xs">
-              <span className="rounded-md bg-brand-violet-soft px-2 py-0.5 text-xs font-bold text-brand-violet">팀원</span>
-              {scoreSelect("member", ss.member)}
-            </label>
-            {showFormulas && <span className="ml-auto text-right font-mono text-xs leading-snug text-muted">{note}</span>}
-          </div>
+          {!unclassified && (
+            <div className="flex flex-wrap items-center gap-3 border-t border-line bg-canvas/60 px-4 py-3">
+              <label className="flex items-center gap-1.5 text-xs">
+                <span className="rounded-md bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary">팀장</span>
+                {scoreSelect("leader", ss.leader)}
+              </label>
+              <label className="flex items-center gap-1.5 text-xs">
+                <span className="rounded-md bg-brand-violet-soft px-2 py-0.5 text-xs font-bold text-brand-violet">팀원</span>
+                {scoreSelect("member", ss.member)}
+              </label>
+              {showFormulas && <span className="ml-auto text-right font-mono text-xs leading-snug text-muted">{note}</span>}
+            </div>
+          )}
 
           {/* 업무 목록 */}
           <div className="text-[13px]">
